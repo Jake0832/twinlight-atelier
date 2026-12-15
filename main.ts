@@ -19,6 +19,15 @@ import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
 import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTES, INDEX_HTML_MAX_BYTES, type DossierCaps } from './vendor/makefun-game.ts';
 
+// Twinlight Atelier: a spot-the-difference game of twin paintings.
+// Three hand-drawn canvas scenes (Lantern Harbor, Clockwork Greenhouse,
+// Moonlit Night Market) hide 8, 9 and 10 differences between the
+// original painting and its twin; this entrypoint hands the static
+// game and its four screenshots to the grader as the dossier.
+const entryTitle = 'Twinlight Atelier';
+const entryScenes = ['Lantern Harbor', 'Clockwork Greenhouse', 'Moonlit Night Market'];
+if (entryScenes.length !== 3) throw new Error(`${entryTitle} ships exactly three scenes`);
+
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
